@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Leandro Augusto</title>
+
+    <style>
+        /* ===== Reset básico ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: white;
+            color: black;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* ===== Estrutura geral: sidebar fixa + conteúdo ===== */
+        .container-principal {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        /* ===== Menu lateral ===== */
+        aside {
+            background-color: rgb(0, 0, 116);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 220px;
+            height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .foto-perfil {
+            margin-top: 20px;
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        nav {
+            margin-top: 30px;
+        }
+
+        .lista {
+            color: white;
+            font-size: 20px;
+            list-style-type: none;
+            text-align: left;
+        }
+
+        .lista li {
+            margin-bottom: 15px;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .lista li:hover {
+            background-color: rgb(5, 5, 180);
+        }
+
+        aside a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        aside a:visited {
+            color: white;
+        }
+
+        /* Botão do menu mobile (escondido no desktop) */
+        #menu-toggle {
+            display: none;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            font-size: 22px;
+            padding: 4px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Botão de alternância de tema */
+        .tema-botao {
+            margin-top: 30px;
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tema-botao:hover {
+            background-color: rgb(5, 5, 180);
+        }
+
+        /* ===== Conteúdo principal deslocado do menu lateral ===== */
+        main.conteudo-principal {
+            margin-left: 220px;
+            padding: 40px 30px;
+            width: calc(100% - 220px);
+        }
+
+        /* Organização das seções para evitar buracos em branco */
+        section {
+            margin-bottom: 60px;
+            padding-top: 20px; 
+        }
+
+        .cabecalho {
+            font-size: 35px;
+            margin-bottom: 10px;
+            color: black;
+            text-decoration: underline rgb(0, 0, 116);
+        }
+
+        .texto {
+            margin-top: 15px;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .texto2 {
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        .lista-hab {
+            margin-top: 15px;
+            margin-left: 20px;
+            font-size: 18px;
+        }
+
+        .lista-hab li {
+            margin-bottom: 8px;
+        }
+
+        /* ===== Formulário de contato ===== */
+        .msg {
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 40%;
+            padding: 12px;
+            font-size: 16px;
+            display: block;
+        }
+
+        textarea.msg {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .botao {
+            margin-top: 10px;
+            width: 40%;
+            padding: 12px;
+            font-size: 18px;
+            background-color: rgb(0, 0, 116);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .botao:hover {
+            background-color: rgb(5, 5, 180);
+        }
+
+        /* ===== Tema escuro ===== */
+        body.tema-escuro {
+            background-color: #121212;
+            color: #f0f0f0;
+        }
+
+        body.tema-escuro .cabecalho {
+            color: #f0f0f0;
+        }
+
+        body.tema-escuro .msg {
+            background-color: #1e1e1e;
+            color: #f0f0f0;
+            border-color: #444;
+        }
+
+        /* ===== Responsivo (celular e tablet) ===== */
+        @media (max-width: 768px) {
+            aside {
+                width: 100%;
+                height: auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 20px;
+                text-align: left;
+            }
+
+            .foto-perfil {
+                width: 50px;
+                height: 50px;
+                margin-top: 0;
+            }
+
+            .tema-botao {
+                display: none;
+            }
+
+            #menu-toggle {
+                display: block;
+            }
+
+            nav {
+                margin-top: 0;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgb(0, 0, 116);
+                display: none;
+            }
+
+            nav.ativo {
+                display: block;
+            }
+
+            .lista {
+                text-align: center;
+            }
+
+            main.conteudo-principal {
+                margin-left: 0;
+                width: 100%;
+                margin-top: 80px;
+                padding: 20px;
+            }
+
+            .msg,
+            .botao {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-principal">
+
+        <aside>
+            <img class="foto-perfil" src="Leandro.jpg" alt="Foto de perfil de Leandro Augusto">
+
+            <button id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+            <nav>
+                <ul class="lista">
+                    <li><a href="#sobre">Sobre mim</a></li>
+                    <li><a href="#formacao">Formação</a></li>
+                    <li><a href="#portfolio">Portfólio</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+
+            <button id="tema-toggle" class="tema-botao">🌙 Modo escuro</button>
+        </aside>
+
+        <main class="conteudo-principal">
+
+            <section id="sobre">
+                <h1 class="cabecalho">Sobre mim</h1>
+                <p class="texto">Me chamo Leandro Augusto, tenho 25 anos e atualmente, estou desempregado. Sou uma
+                    pessoa esforçada que busca constantemente por melhorias em minha vida pessoal e também, no
+                    ambiente ao qual sou designado para atuar. Em meu primeiro emprego, tive oportunidades de
+                    utilizar meus conhecimentos para inovar e criar processos, devido a minha proatividade e desejo
+                    de automatizar processos. Desde então, busco ativamente melhorar nesta área e traçar projetos e
+                    metas para alcançar meus objetivos. Todo ambiente o qual faço parte tenho como missão levar o
+                    meu melhor e propor melhorias para assim, criar uma bagagem e alcançar meu objetivo de um dia me
+                    tornar referência na área.</p>
+                <p class="texto">Fora do ambiente profissional, estudo teoria musical e toco cavaquinho, sempre
+                    evoluindo através de um curso estruturado para iniciantes. Treino na academia regularmente — é
+                    um momento que considero essencial para manter o foco e o equilíbrio no dia a dia. Nas horas
+                    vagas, também jogo no PC e no Xbox, com destaque para títulos como Forza Horizon 6, Monster
+                    Hunter Wilds e Crimson Desert.</p>
+            </section>
+
+            <section id="formacao">
+                <h1 class="cabecalho">Formação</h1>
+                <p class="texto">Atualmente curso Análise e Desenvolvimento de Sistemas pela Uninter e estudo SQL,
+                    dentro de um plano de especialização em Lean Six Sigma — já adquiri os módulos Green Belt e
+                    Black Belt pela FM2S Educação e Consultoria, dando continuidade ao caminho iniciado com o White
+                    Belt.</p>
+
+                <p class="texto2">Idiomas:</p>
+                <ul class="lista-hab">
+                    <li>Inglês - Básico</li>
+                </ul>
+
+                <p class="texto2">Cursos já concluídos:</p>
+                <ul class="lista-hab">
+                    <li>Excel Avançado - Macquarie University</li>
+                    <li>Excel para análise de dados - Macquarie University</li>
+                    <li>Power BI Avançado - Hashtag Cursos</li>
+                    <li>White Belt - FM2S Educação e Consultoria</li>
+                </ul>
+            </section>
+
+            <section id="portfolio">
+                <h1 class="cabecalho">Portfólio</h1>
+                <p class="texto2">Acesse alguns dos meus projetos os quais fiz parte:</p>
+                <ul class="lista-hab">
+                    <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7460313111485612033/"
+                            target="_blank" rel="noopener">Projeto de automação com Apps Script</a></li>
+                    <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7438662325756145664/"
+                            target="_blank" rel="noopener">Treinamentos</a></li>
+                </ul>
+            </section>
+
+            <section id="contato">
+                <h1 class="cabecalho">Contato</h1>
+                <p class="texto">E-mail: Leanbroaugusto_96@hotmail.com</p>
+                <p class="texto">Contato: (21) 97889-4498</p>
+
+                <form id="form-contato" novalidate>
+                    <input type="text" id="nome" name="nome" class="msg" placeholder="Insira seu nome">
+                    <br><br>
+                    <input type="email" id="email" name="email" class="msg" placeholder="Digite seu e-mail">
+                    <br><br>
+                    <textarea id="mensagem" name="mensagem" class="msg" placeholder="Deixe seu recado"></textarea>
+                    <br><br>
+                    <input type="submit" class="botao" value="Encaminhar">
+                </form>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        // ===== Validação e simulação de envio do formulário =====
+        const form = document.getElementById('form-contato');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Impede o envio real do formulário
+
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensagem = document.getElementById('mensagem').value.trim();
+
+            // Validação de campos vazios
+            if (nome === '' || email === '' || mensagem === '') {
+                alert('Por favor, preencha todos os campos antes de enviar.');
+                return;
+            }
+
+            // Validação do formato do e-mail via Regex
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Por favor, insira um endereço de e-mail válido.');
+                return;
+            }
+
+            // Simulação de sucesso e limpeza dos campos
+            alert('Mensagem enviada com sucesso!');
+            form.reset();
+        });
+
+        // ===== Menu responsivo (Mobile) =====
+        const menuToggle = document.getElementById('menu-toggle');
+        const nav = document.querySelector('aside nav');
+
+        menuToggle.addEventListener('click', function () {
+            nav.classList.toggle('ativo');
+            const aberto = nav.classList.contains('ativo');
+            menuToggle.setAttribute('aria-expanded', aberto);
+        });
+
+        // ===== Alternância entre tema claro e escuro =====
+        const temaToggle = document.getElementById('tema-toggle');
+
+        temaToggle.addEventListener('click', function () {
+            document.body.classList.toggle('tema-escuro');
+
+            if (document.body.classList.contains('tema-escuro')) {
+                temaToggle.textContent = '☀️ Modo claro';
+            } else {
+                temaToggle.textContent = '🌙 Modo escuro';
+            }
+        });
+    </script>
+</body>
+
+</html>
